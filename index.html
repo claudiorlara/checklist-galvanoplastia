@@ -1,0 +1,1032 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Galvanoplastia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg-start:#1a1a2e;--bg-end:#16213e;--card-bg:#0f3460;--card-shadow:0 8px 32px rgba(0,0,0,.3);--header-grad:linear-gradient(135deg,#0f3460,#533483);--text:#e0e0e0;--text-light:#a0a0a0;--border:#2a2a4a;--green:#00d9ff;--red:#ff6b6b;--yellow:#ffd93d;--yellow-bg:rgba(255,217,61,.1);--yellow-border:#ffd93d;--accent:#e94560;--accent-hover:#ff6b6b;--surface:#1a1a2e;--radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,var(--bg-start),var(--bg-end));min-height:100vh;color:var(--text)}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:30px 0 20px;color:#fff}
+.header h1{font-size:2.2rem;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,#00d9ff,#e94560);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header p{font-size:1rem;opacity:.8}
+.tab-bar{display:flex;gap:4px;background:rgba(0,0,0,.3);border-radius:var(--radius) var(--radius) 0 0;padding:6px 6px 0;overflow-x:auto;backdrop-filter:blur(10px)}
+.tab-btn{padding:12px 20px;border:none;background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;transition:var(--transition);white-space:nowrap;border-bottom:2px solid transparent}
+.tab-btn:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.9)}
+.tab-btn.active{background:var(--card-bg);color:var(--accent);border-bottom-color:var(--accent)}
+.main-content{background:var(--card-bg);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--card-shadow);min-height:600px}
+.bath-panel{display:none}
+.bath-panel.active{display:block}
+.sub-tabs{display:flex;gap:0;border-bottom:2px solid var(--border);padding:0 20px}
+.sub-tab-btn{padding:14px 24px;border:none;background:none;color:var(--text-light);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:var(--transition)}
+.sub-tab-btn:hover{color:var(--text)}
+.sub-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.sub-content{display:none;padding:24px}
+.sub-content.active{display:block}
+.progress-wrap{background:rgba(255,255,255,.1);border-radius:20px;height:10px;margin:16px 0 24px;overflow:hidden;position:relative}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:20px;transition:width .5s ease;width:0}
+.progress-text{position:absolute;right:8px;top:-20px;font-size:.75rem;color:var(--text-light);font-weight:500}
+.section-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.2);backdrop-filter:blur(5px)}
+.section-header{background:linear-gradient(135deg,var(--accent),#533483);color:#fff;padding:14px 18px;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.section-body{padding:16px 18px}
+.field-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
+.field-row:last-child{border-bottom:none}
+.field-label{font-weight:500;font-size:.88rem;min-width:200px;flex-shrink:0;color:var(--text)}
+.radio-group{display:flex;gap:8px;align-items:center}
+.radio-group input[type=radio]{display:none}
+.radio-group label{padding:8px 20px;border-radius:25px;cursor:pointer;font-size:.82rem;font-weight:600;transition:var(--transition);border:2px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);background:rgba(255,255,255,.05)}
+.radio-group label:hover{background:rgba(255,255,255,.1)}
+.radio-group input[type=radio]:checked+label.radio-sim{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(0,217,255,.3)}
+.radio-group input[type=radio]:checked+label.radio-nao{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(255,107,107,.3)}
+.field-input{padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:.85rem;width:160px;transition:var(--transition);background:rgba(255,255,255,.05);color:var(--text)}
+.field-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(233,69,96,.2)}
+.field-input[required]{border-left:3px solid var(--yellow)}
+select.field-input{width:280px;cursor:pointer;appearance:auto}
+select.field-input::-webkit-scrollbar{width:8px}
+select.field-input::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}
+select.field-input::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:4px}
+select.field-input::-webkit-scrollbar-thumb:hover{background:#a1a1a1}
+textarea.field-input{width:100%;min-height:80px;resize:vertical}
+.sub-field{margin-left:240px;padding-left:16px;border-left:3px solid #eee;margin-top:8px;margin-bottom:4px}
+.radio-option{display:flex;align-items:center;gap:6px}
+select.field-input{width:auto;min-width:120px}
+.warning-panel{background:var(--yellow-bg);border:1px solid var(--yellow-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;display:none}
+.warning-panel.show{display:block}
+.warning-panel h4{color:var(--yellow);margin-bottom:8px;font-size:.9rem}
+.warning-panel ul{margin-left:18px;color:var(--yellow);font-size:.82rem}
+.warning-panel li{margin-bottom:3px}
+.btn{padding:12px 28px;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#533483);color:#fff;box-shadow:0 4px 16px rgba(233,69,96,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(233,69,96,.4)}
+.btn-secondary{background:rgba(255,255,255,.1);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:rgba(255,255,255,.2)}
+.btn-danger{background:linear-gradient(135deg,var(--red),#c0392b);color:#fff;box-shadow:0 4px 16px rgba(255,107,107,.3)}
+.btn-danger:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,107,.4)}
+.btn-print{background:linear-gradient(135deg,var(--green),#0099cc);color:#fff;box-shadow:0 4px 16px rgba(0,217,255,.3)}
+.btn-print:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,217,255,.4)}
+.btn-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.search-bar{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.search-bar input,.search-bar select{padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:.85rem}
+.search-bar input{flex:1;min-width:200px}
+.record-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:var(--transition);cursor:pointer;backdrop-filter:blur(5px)}
+.record-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(-2px)}
+.record-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.record-header h4{font-size:.95rem;background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.record-meta{display:flex;gap:16px;font-size:.8rem;color:var(--text-light);flex-wrap:wrap}
+.record-summary{display:flex;gap:20px;font-size:.85rem;color:var(--text);flex-wrap:wrap;align-items:center}
+.record-summary .summary-item{display:flex;align-items:center;gap:6px}
+.record-summary .summary-label{color:var(--text-light)}
+.record-summary .summary-value{font-weight:600;color:var(--green)}
+.record-expand-icon{margin-left:auto;color:var(--accent);font-size:.8rem;transition:transform .3s}
+.record-card.expanded .record-expand-icon{transform:rotate(180deg)}
+.record-details{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.record-card.expanded .record-details{display:block}
+.record-detail{display:flex;justify-content:space-between;padding:6px 0;font-size:.82rem;border-bottom:1px dashed rgba(255,255,255,.1)}
+.record-detail:last-child{border-bottom:none}
+.record-detail .label{color:var(--text-light)}
+.record-detail .value{font-weight:500}
+.record-detail .value.sim{color:var(--green)}
+.record-detail .value.nao{color:var(--red)}
+.toast-container{position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:16px 28px;border-radius:12px;color:#fff;font-weight:600;font-size:.88rem;animation:slideIn .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:360px;text-transform:uppercase;letter-spacing:.5px}
+.toast.success{background:linear-gradient(135deg,var(--green),#0099cc)}
+.toast.error{background:linear-gradient(135deg,var(--red),#c0392b)}
+.toast.warning{background:linear-gradient(135deg,var(--yellow),#ff9900);color:#333}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;z-index:9999;backdrop-filter:blur(5px)}
+.modal-overlay.show{display:flex}
+.modal{background:linear-gradient(135deg,var(--bg-start),var(--bg-end));border:1px solid var(--border);border-radius:var(--radius);padding:35px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal h3{margin-bottom:16px;color:var(--accent);font-size:1.3rem;text-transform:uppercase;letter-spacing:1px}
+.modal p{color:var(--text-light);margin-bottom:24px;font-size:.9rem}
+.modal input{width:100%;padding:14px;border:2px solid var(--border);border-radius:12px;font-size:1rem;text-align:center;margin-bottom:20px;font-family:'Inter',sans-serif;background:rgba(255,255,255,.05);color:var(--text);transition:var(--transition)}
+.modal input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(233,69,96,.2)}
+.modal .btn-row{justify-content:center}
+.autocomplete-wrap{position:relative;display:inline-block}
+.autocomplete-wrap input{width:280px}
+.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:var(--bg-start);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-height:200px;overflow-y:auto;z-index:100;display:none}
+.autocomplete-list.show{display:block}
+.autocomplete-item{padding:12px 16px;cursor:pointer;font-size:.85rem;transition:background .2s;border-bottom:1px solid rgba(255,255,255,.05)}
+.autocomplete-item:hover,.autocomplete-item.highlighted{background:rgba(255,255,255,.1)}
+.autocomplete-item .cracha-hint{color:var(--text-light);font-size:.78rem;margin-left:8px}
+@media print{
+body{background:#fff!important}
+.header,.tab-bar,.sub-tabs,.btn-row,.search-bar,.warning-panel,.toast-container,.modal-overlay,.no-print{display:none!important}
+.main-content{box-shadow:none;border:none}
+.main-content .bath-panel{display:block!important}
+.main-content .sub-content{display:block!important}
+.main-content .sub-content:first-child{display:block!important}
+.main-content .sub-content:nth-child(2){display:none!important}
+.section-card{break-inside:avoid}
+.progress-wrap{display:none}
+.section-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:768px){
+.tab-btn{padding:10px 14px;font-size:.78rem}
+.field-label{min-width:auto;flex-basis:100%}
+.field-row{flex-direction:column;align-items:flex-start;gap:8px}
+.sub-field{margin-left:0}
+.sub-tabs{overflow-x:auto}
+.section-body{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header no-print">
+<h1>Checklist Galvanoplastia</h1>
+<p>Controle de Banhos Galvânicos</p>
+</div>
+<div class="tab-bar no-print" id="tabBar"></div>
+<div class="main-content" id="mainContent"></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="deleteModal">
+<div class="modal">
+<h3>Confirmar Exclusão</h3>
+<p>Digite a senha mestra para confirmar a exclusão:</p>
+<input type="password" id="deletePassword" placeholder="Senha">
+<div class="btn-row">
+<button class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+<button class="btn btn-danger" onclick="confirmDelete()">Excluir</button>
+</div>
+</div>
+</div>
+<script>
+const DEFAULT_MASTER_PASSWORD='gal2811';
+function getMasterPassword(){return localStorage.getItem('masterPassword')||DEFAULT_MASTER_PASSWORD;}
+function setMasterPassword(pwd){localStorage.setItem('masterPassword',pwd);}
+const DEFAULT_COLABORADORES=[
+{name:'ADELE OLIVEIRA MALAMAN',cracha:'10011'},
+{name:'CLAUDIO ROBERTO RODRIGUES DE MENDONCA',cracha:'2535'},
+{name:'CLAUDIO ROBERTO LARA',cracha:'2811'},
+{name:'FABIO RAFAEL LEANDRO',cracha:'4114'},
+{name:'FELIPE DE CARVALHO CRIPPA',cracha:'4517'},
+{name:'LEONARDO ALVES BARBOSA',cracha:'4693'},
+{name:'CARLOS GABRIEL DA SILVA',cracha:'5708'},
+{name:'BRUNO BEIRAO ROCHA',cracha:'7259'},
+{name:'WANDER KAIC OLIVEIRA SILVA',cracha:'7488'},
+{name:'PRISCILA CRISTINA DAS NEVES DIOGO',cracha:'8433'},
+{name:'MARIA EDUARDA PEREIRA DOS SANTOS',cracha:'8814'},
+{name:'MARCOS DANIEL SALES',cracha:'10272'},
+{name:'GUSTAVO MARQUES MUTELI',cracha:'6537'}
+];
+let COLABORADORES=loadColaboradores();
+function loadColaboradores(){
+const stored=localStorage.getItem('colaboradores');
+if(stored)return JSON.parse(stored);
+localStorage.setItem('colaboradores',JSON.stringify(DEFAULT_COLABORADORES));
+return[...DEFAULT_COLABORADORES];
+}
+function saveColaboradores(){
+localStorage.setItem('colaboradores',JSON.stringify(COLABORADORES));
+}
+function addColaborador(name,cracha){
+if(!name||!cracha)return false;
+if(COLABORADORES.find(c=>c.cracha===cracha))return false;
+COLABORADORES.push({name:name.toUpperCase(),cracha});
+saveColaboradores();
+return true;
+}
+function deleteColaborador(cracha){
+const idx=COLABORADORES.findIndex(c=>c.cracha===cracha);
+if(idx===-1)return false;
+COLABORADORES.splice(idx,1);
+saveColaboradores();
+return true;
+}
+const BATHS=[
+{
+id:'niquel',name:'Banho de Niquel',storageKey:'checklist-niquel',prefix:'nq',
+requiredFields:['nq_turno','nq_1_1_temp','nq_3_2_amp','nq_colab','nq_cracha','nq_data','nq_hora'],
+sections:[
+{title:'1. Condições Iniciais da Linha',fields:[
+{id:'nq_1_1',type:'radio',label:'1.1 Temperatura (55±5°C)',required:false},
+{id:'nq_1_1_temp',type:'number',label:'Temperatura medida (°C)',parent:'nq_1_1',required:true},
+{id:'nq_1_2',type:'radio',label:'1.2 Filtragem'},
+{id:'nq_1_3',type:'radio',label:'1.3 Anodos (20-40kg)'},
+{id:'nq_1_3_qtd',type:'number',label:'Quantidade',parent:'nq_1_3'},
+{id:'nq_1_4',type:'radio',label:'1.4 Níveis tanques'},
+{id:'nq_1_5',type:'radio',label:'1.5 Cabos rotativo'},
+{id:'nq_1_5_opt',type:'radio-group',label:'Opção',parent:'nq_1_5',options:['Limpeza','Troca','Outra']}
+]},
+{title:'2. Verificação Enxagues e Soluções Auxiliares',fields:[
+{id:'nq_2_1',type:'radio',label:'2.1 Águas correntes'},
+{id:'nq_2_2',type:'radio',label:'2.2 Troca água'},
+{id:'nq_2_3',type:'radio',label:'2.3 Ácido sulfúrico'}
+]},
+{title:'3. Verificação Equipamentos',fields:[
+{id:'nq_3_1',type:'radio',label:'3.1 Retificador'},
+{id:'nq_3_2',type:'radio',label:'3.2 Amperagem'},
+{id:'nq_3_2_amp',type:'number',label:'Amperagem medida (A)',parent:'nq_3_2',required:true}
+]},
+{title:'4. Liberação Produção',fields:[
+{id:'nq_4_1',type:'radio',label:'4.1 Linha apta'}
+]},
+{title:'5. Primeira Carga',fields:[
+{id:'nq_5_1',type:'radio',label:'5.1 Anormalidade'},
+{id:'nq_5_1_desc',type:'textarea',label:'Descrição',parent:'nq_5_1'},
+{id:'nq_5_2',type:'radio',label:'5.2 Correção'},
+{id:'nq_5_2_desc',type:'textarea',label:'Descrição',parent:'nq_5_2'}
+]},
+{title:'6. Encerramento Produção',fields:[
+{id:'nq_6_1',type:'radio',label:'6.1 PPs/rotativos limpos'},
+{id:'nq_6_2',type:'radio',label:'6.2 Local limpo'}
+]},
+{title:'7. Observações Gerais',fields:[
+{id:'nq_obs',type:'textarea',label:'Observações'}
+]}
+]},
+{
+id:'prata',name:'Banho de Prata',storageKey:'checklist-prata',prefix:'pr',
+requiredFields:['pr_turno','pr_1_1_temp','pr_1_2_temp','pr_3_2_amp','pr_colab','pr_cracha','pr_data','pr_hora'],
+sections:[
+{title:'1. Condições Iniciais da Linha',fields:[
+{id:'pr_1_1',type:'radio',label:'1.1 Temperatura desengraxante (60±2°C)'},
+{id:'pr_1_1_temp',type:'number',label:'Temperatura medida (°C)',parent:'pr_1_1',required:true},
+{id:'pr_1_2',type:'radio',label:'1.2 Temperatura passivação (45-55°C)'},
+{id:'pr_1_2_temp',type:'number',label:'Temperatura medida (°C)',parent:'pr_1_2',required:true},
+{id:'pr_1_3',type:'radio',label:'1.3 Filtragem'},
+{id:'pr_1_4',type:'radio',label:'1.4 Passivador adicionado'},
+{id:'pr_1_4_qtd',type:'number',label:'Quantidade (mL)',parent:'pr_1_4'},
+{id:'pr_1_4_obs',type:'text',label:'Observação',parent:'pr_1_4'},
+{id:'pr_1_5',type:'radio',label:'1.5 Abrilhantador adicionado'},
+{id:'pr_1_5_qtd',type:'number',label:'Quantidade (mL)',parent:'pr_1_5'},
+{id:'pr_1_5_obs',type:'text',label:'Observação',parent:'pr_1_5'},
+{id:'pr_1_6',type:'radio',label:'1.6 Ácido sulfúrico'},
+{id:'pr_1_7',type:'radio',label:'1.7 Anodos (1.0-1.5kg)'},
+{id:'pr_1_7_qtd',type:'number',label:'Quantidade',parent:'pr_1_7'},
+{id:'pr_1_8',type:'radio',label:'1.8 Níveis tanques'},
+{id:'pr_1_9',type:'radio',label:'1.9 Cabos rotativo'},
+{id:'pr_1_9_opt',type:'radio-group',label:'Opção',parent:'pr_1_9',options:['Limpeza','Troca','Outra']}
+]},
+{title:'2. Verificação Enxagues',fields:[
+{id:'pr_2_1',type:'radio',label:'2.1 Águas limpas'},
+{id:'pr_2_2',type:'radio',label:'2.2 Troca água'}
+]},
+{title:'3. Verificação Equipamentos',fields:[
+{id:'pr_3_1',type:'radio',label:'3.1 Retificador'},
+{id:'pr_3_2',type:'radio',label:'3.2 Amperagem'},
+{id:'pr_3_2_amp',type:'number',label:'Amperagem medida (A)',parent:'pr_3_2',required:true}
+]},
+{title:'4. Liberação Produção',fields:[
+{id:'pr_4_1',type:'radio',label:'4.1 Linha apta'}
+]},
+{title:'5. Primeira Carga',fields:[
+{id:'pr_5_1',type:'radio',label:'5.1 Anormalidade'},
+{id:'pr_5_1_desc',type:'textarea',label:'Descrição',parent:'pr_5_1'},
+{id:'pr_5_2',type:'radio',label:'5.2 Correção'},
+{id:'pr_5_2_desc',type:'textarea',label:'Descrição',parent:'pr_5_2'}
+]},
+{title:'6. Controle Qualidade Banho',fields:[
+{id:'pr_6_1',type:'radio',label:'6.1 Coloração normal'},
+{id:'pr_6_2',type:'radio',label:'6.2 Aspecto amarelado'},
+{id:'pr_6_2_1',type:'text',label:'pH',parent:'pr_6_2'},
+{id:'pr_6_2_2',type:'text',label:'Técnico comunicado',parent:'pr_6_2'},
+{id:'pr_6_2_3',type:'text',label:'Correção passivação',parent:'pr_6_2'}
+]},
+{title:'7. Encerramento Produção',fields:[
+{id:'pr_7_1',type:'radio',label:'7.1 PPs/rotativos limpos'},
+{id:'pr_7_2',type:'radio',label:'7.2 Local limpo'}
+]},
+{title:'8. Observações Gerais',fields:[
+{id:'pr_obs',type:'textarea',label:'Observações'}
+]}
+]},
+{
+id:'cobre',name:'Banho de Cobre',storageKey:'checklist-cobre',prefix:'cb',
+requiredFields:['cb_turno','cb_1_1_temp','cb_3_2_amp','cb_colab','cb_cracha','cb_data','cb_hora'],
+sections:[
+{title:'1. Condições Iniciais da Linha',fields:[
+{id:'cb_1_1',type:'radio',label:'1.1 Temperatura (40±2°C)'},
+{id:'cb_1_1_temp',type:'number',label:'Temperatura medida (°C)',parent:'cb_1_1',required:true},
+{id:'cb_1_2',type:'radio',label:'1.2 Filtragem'},
+{id:'cb_1_3',type:'radio',label:'1.3 Anodos (20-40kg)'},
+{id:'cb_1_3_qtd',type:'number',label:'Quantidade',parent:'cb_1_3'},
+{id:'cb_1_4',type:'radio',label:'1.4 Níveis tanques'},
+{id:'cb_1_5',type:'radio',label:'1.5 Cabos rotativo'},
+{id:'cb_1_5_opt',type:'radio-group',label:'Opção',parent:'cb_1_5',options:['Limpeza','Troca','Outra']}
+]},
+{title:'2. Verificação Enxagues e Soluções Auxiliares',fields:[
+{id:'cb_2_1',type:'radio',label:'2.1 Águas correntes'},
+{id:'cb_2_2',type:'radio',label:'2.2 Troca água'}
+]},
+{title:'3. Verificação Equipamentos',fields:[
+{id:'cb_3_1',type:'radio',label:'3.1 Retificador'},
+{id:'cb_3_2',type:'radio',label:'3.2 Amperagem'},
+{id:'cb_3_2_amp',type:'number',label:'Amperagem medida (A)',parent:'cb_3_2',required:true}
+]},
+{title:'4. Liberação Produção',fields:[
+{id:'cb_4_1',type:'radio',label:'4.1 Linha apta'}
+]},
+{title:'5. Primeira Carga',fields:[
+{id:'cb_5_1',type:'radio',label:'5.1 Anormalidade'},
+{id:'cb_5_1_desc',type:'textarea',label:'Descrição',parent:'cb_5_1'},
+{id:'cb_5_2',type:'radio',label:'5.2 Correção'},
+{id:'cb_5_2_desc',type:'textarea',label:'Descrição',parent:'cb_5_2'}
+]},
+{title:'6. Encerramento Produção',fields:[
+{id:'cb_6_1',type:'radio',label:'6.1 PPs/rotativos limpos'},
+{id:'cb_6_2',type:'radio',label:'6.2 Local limpo'}
+]},
+{title:'7. Observações Gerais',fields:[
+{id:'cb_obs',type:'textarea',label:'Observações'}
+]}
+]},
+{
+id:'zinco',name:'Banho de Zinco',storageKey:'checklist-zinco',prefix:'zn',
+requiredFields:['zn_turno','zn_3_2_amp','zn_colab','zn_cracha','zn_data','zn_hora'],
+sections:[
+{title:'1. Condições Iniciais da Linha',fields:[
+{id:'zn_1_1',type:'radio',label:'1.1 Filtragem'},
+{id:'zn_1_2',type:'radio',label:'1.2 Níveis tanques'},
+{id:'zn_1_3',type:'radio',label:'1.3 Anodos (60-100kg)'},
+{id:'zn_1_3_qtd',type:'number',label:'Quantidade',parent:'zn_1_3'},
+{id:'zn_1_4',type:'radio',label:'1.4 Cabos rotativo'},
+{id:'zn_1_4_opt',type:'radio-group',label:'Opção',parent:'zn_1_4',options:['Limpeza','Troca','Outra']}
+]},
+{title:'2. Verificação Enxagues e Soluções Auxiliares',fields:[
+{id:'zn_2_1',type:'radio',label:'2.1 Águas correntes'},
+{id:'zn_2_2',type:'radio',label:'2.2 Troca água'},
+{id:'zn_2_3',type:'radio',label:'2.3 Ácido nítrico'}
+]},
+{title:'3. Verificação Equipamentos',fields:[
+{id:'zn_3_1',type:'radio',label:'3.1 Retificador'},
+{id:'zn_3_2',type:'radio',label:'3.2 Amperagem'},
+{id:'zn_3_2_amp',type:'number',label:'Amperagem medida (A)',parent:'zn_3_2',required:true},
+{id:'zn_3_3',type:'radio',label:'3.3 Tempo passivação'}
+]},
+{title:'4. Liberação Produção',fields:[
+{id:'zn_4_1',type:'radio',label:'4.1 Linha apta'}
+]},
+{title:'5. Primeira Carga',fields:[
+{id:'zn_5_1',type:'radio',label:'5.1 Anormalidade'},
+{id:'zn_5_1_desc',type:'textarea',label:'Descrição',parent:'zn_5_1'},
+{id:'zn_5_2',type:'radio',label:'5.2 Correção'},
+{id:'zn_5_2_desc',type:'textarea',label:'Descrição',parent:'zn_5_2'}
+]},
+{title:'6. Encerramento Produção',fields:[
+{id:'zn_6_1',type:'radio',label:'6.1 PPs/rotativos limpos'},
+{id:'zn_6_2',type:'radio',label:'6.2 Local limpo'}
+]},
+{title:'7. Observações Gerais',fields:[
+{id:'zn_obs',type:'textarea',label:'Observações'}
+]}
+]},
+{
+id:'estanho',name:'Banho de Estanho',storageKey:'checklist-estanho',prefix:'et',
+requiredFields:['et_turno','et_3_2_amp','et_colab','et_cracha','et_data','et_hora'],
+sections:[
+{title:'1. Condições Iniciais da Linha',fields:[
+{id:'et_1_1',type:'radio',label:'1.1 Filtragem'},
+{id:'et_1_2',type:'radio',label:'1.2 Anodos (8-15kg)'},
+{id:'et_1_2_qtd',type:'number',label:'Quantidade',parent:'et_1_2'},
+{id:'et_1_3',type:'radio',label:'1.3 Níveis tanques'},
+{id:'et_1_4',type:'radio',label:'1.4 Cabos rotativo'},
+{id:'et_1_4_opt',type:'radio-group',label:'Opção',parent:'et_1_4',options:['Limpeza','Troca','Outra']}
+]},
+{title:'2. Verificação Enxagues e Soluções Auxiliares',fields:[
+{id:'et_2_1',type:'radio',label:'2.1 Águas correntes'},
+{id:'et_2_2',type:'radio',label:'2.2 Troca água'},
+{id:'et_2_3',type:'radio',label:'2.3 Aspecto visual normal'},
+{id:'et_2_3_tec',type:'text',label:'Técnico comunicado',parent:'et_2_3'},
+{id:'et_2_3_obs',type:'text',label:'Observação',parent:'et_2_3'}
+]},
+{title:'3. Verificação Equipamentos',fields:[
+{id:'et_3_1',type:'radio',label:'3.1 Retificador'},
+{id:'et_3_2',type:'radio',label:'3.2 Amperagem'},
+{id:'et_3_2_amp',type:'number',label:'Amperagem medida (A)',parent:'et_3_2',required:true}
+]},
+{title:'4. Liberação Produção',fields:[
+{id:'et_4_1',type:'radio',label:'4.1 Linha apta'}
+]},
+{title:'5. Primeira Carga',fields:[
+{id:'et_5_1',type:'radio',label:'5.1 Anormalidade'},
+{id:'et_5_1_desc',type:'textarea',label:'Descrição',parent:'et_5_1'},
+{id:'et_5_2',type:'radio',label:'5.2 Correção'},
+{id:'et_5_2_desc',type:'textarea',label:'Descrição',parent:'et_5_2'}
+]},
+{title:'6. Controle Qualidade',fields:[
+{id:'et_6_1',type:'radio',label:'6.1 Acabamento normal'},
+{id:'et_6_2',type:'radio',label:'6.2 Manchas/defeitos'},
+{id:'et_6_2_tec',type:'text',label:'Técnico comunicado',parent:'et_6_2'},
+{id:'et_6_2_desc',type:'textarea',label:'Descrição',parent:'et_6_2'},
+{id:'et_6_3',type:'radio',label:'6.3 Padrão visual aprovado'},
+{id:'et_6_3_nc',type:'text',label:'Não conformidade',parent:'et_6_3'}
+]},
+{title:'7. Controle de Manutenção',fields:[
+{id:'et_7_1',type:'radio',label:'7.1 Falha elétrica'},
+{id:'et_7_1_desc',type:'textarea',label:'Descrição',parent:'et_7_1'},
+{id:'et_7_2',type:'radio',label:'7.2 Falha mecânica'},
+{id:'et_7_2_desc',type:'textarea',label:'Descrição',parent:'et_7_2'},
+{id:'et_7_3',type:'radio',label:'7.3 Intervenção manutenção'},
+{id:'et_7_4',type:'radio',label:'7.4 OS aberta'},
+{id:'et_7_4_num',type:'text',label:'Número OS',parent:'et_7_4'},
+{id:'et_7_4_tec',type:'text',label:'Técnico comunicado',parent:'et_7_4'},
+{id:'et_7_5',type:'radio',label:'7.5 Contatos elétricos limpos'},
+{id:'et_7_5_lim',type:'text',label:'Limpeza realizada',parent:'et_7_5'},
+{id:'et_7_5_obs',type:'text',label:'Observação',parent:'et_7_5'},
+{id:'et_7_6',type:'radio',label:'7.6 Rotativos manutenção preventiva'},
+{id:'et_7_6_man',type:'text',label:'Qual manutenção',parent:'et_7_6'},
+{id:'et_7_7',type:'radio',label:'7.7 Manutentor atendeu OS'},
+{id:'et_7_8',type:'radio',label:'7.8 Problema solucionado'},
+{id:'et_7_8_pend',type:'text',label:'Pendência',parent:'et_7_8'},
+{id:'et_7_9',type:'radio',label:'7.9 Local limpo após intervenção'},
+{id:'et_7_10',type:'text',label:'7.10 Nome do manutentor'},
+{id:'et_7_11',type:'textarea',label:'7.11 Observações manutenção'}
+]},
+{title:'8. Encerramento Produção',fields:[
+{id:'et_8_1',type:'radio',label:'8.1 PPs/rotativos limpos'},
+{id:'et_8_2',type:'radio',label:'8.2 Local limpo'}
+]},
+{title:'9. Observações Gerais',fields:[
+{id:'et_obs',type:'textarea',label:'Observações'}
+]}
+]}
+];
+let activeBath=BATHS[0].id;
+let deleteTarget={key:null,id:null};
+let acHighlight={};
+
+function init(){
+renderTabs();
+BATHS.forEach(b=>renderBathPanel(b));
+renderRecordsPanel();
+renderColaboradoresPanel();
+switchBath(BATHS[0].id);
+}
+
+function renderTabs(){
+const bar=document.getElementById('tabBar');
+const tabs=BATHS.map(b=>`<button class="tab-btn${b.id===activeBath?' active':''}" onclick="switchBath('${b.id}')">${b.name}</button>`).join('');
+const recordsTab=`<button class="tab-btn${activeBath==='records'?' active':''}" onclick="switchBath('records')">📋 Registros Salvos</button>`;
+const colabTab=`<button class="tab-btn${activeBath==='colaboradores'?' active':''}" onclick="switchBath('colaboradores')">👥 Colaboradores</button>`;
+bar.innerHTML=tabs+recordsTab+colabTab;
+}
+
+function switchBath(id){
+activeBath=id;
+renderTabs();
+document.querySelectorAll('.bath-panel').forEach(p=>{
+p.classList.toggle('active',p.dataset.bath===id);
+});
+if(id==='records')loadAllRecords();
+if(id==='colaboradores')loadColaboradoresList();
+}
+
+function renderBathPanel(bath){
+const main=document.getElementById('mainContent');
+const div=document.createElement('div');
+div.className='bath-panel'+(bath.id===activeBath?' active':'');
+div.dataset.bath=bath.id;
+div.innerHTML=`
+<div class="warning-panel" id="warn-${bath.id}"><h4>⚠ Campos obrigatórios pendentes:</h4><ul id="warn-list-${bath.id}"></ul></div>
+<div class="progress-wrap"><div class="progress-bar" id="prog-${bath.id}"></div><span class="progress-text" id="prog-text-${bath.id}">0%</span></div>
+<form id="form-${bath.id}" onsubmit="return false">
+${bath.sections.map(s=>renderSection(bath,s)).join('')}
+${renderResponsavel(bath)}
+<div class="btn-row">
+<button type="button" class="btn btn-primary" onclick="saveRecord('${bath.id}')">Salvar Checklist</button>
+<button type="button" class="btn btn-secondary" onclick="resetForm('${bath.id}')">Limpar Formulário</button>
+</div>
+</form>`;
+main.appendChild(div);
+}
+
+function renderRecordsPanel(){
+const main=document.getElementById('mainContent');
+const div=document.createElement('div');
+div.className='bath-panel';
+div.dataset.bath='records';
+div.innerHTML=`
+<div class="search-bar no-print">
+<input type="text" id="search-all" placeholder="Buscar por colaborador ou data..." oninput="filterAllRecords()">
+<select id="filter-bath" onchange="filterAllRecords()">
+<option value="">Todos os Banhos</option>
+${BATHS.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}
+</select>
+<button class="btn btn-secondary" onclick="filterAllRecords()">Buscar</button>
+</div>
+<div id="all-records"></div>`;
+main.appendChild(div);
+}
+
+function renderColaboradoresPanel(){
+const main=document.getElementById('mainContent');
+const div=document.createElement('div');
+div.className='bath-panel';
+div.dataset.bath='colaboradores';
+div.innerHTML=`
+<div class="section-card">
+<div class="section-header">Adicionar Novo Colaborador</div>
+<div class="section-body">
+<div class="field-row">
+<span class="field-label">Nome</span>
+<input type="text" class="field-input" id="new-colab-name" style="width:300px" placeholder="Nome completo">
+</div>
+<div class="field-row">
+<span class="field-label">Crachá</span>
+<input type="text" class="field-input" id="new-colab-cracha" style="width:120px" placeholder="Número">
+</div>
+<div class="btn-row">
+<button class="btn btn-primary" onclick="addNewColaborador()">Adicionar</button>
+</div>
+</div>
+</div>
+<div class="section-card">
+<div class="section-header">Colaboradores Cadastrados</div>
+<div class="section-body">
+<div id="colab-list"></div>
+</div>
+</div>
+<div class="section-card">
+<div class="section-header">Alterar Senha Mestre</div>
+<div class="section-body">
+<p style="font-size:.85rem;color:var(--text-light);margin-bottom:16px">A senha mestre é usada para excluir registros e colaboradores. Altere regularmente para manter a segurança.</p>
+<div class="field-row">
+<span class="field-label">Senha Atual</span>
+<input type="password" class="field-input" id="current-pwd" style="width:200px" placeholder="Digite a senha atual">
+</div>
+<div class="field-row">
+<span class="field-label">Nova Senha</span>
+<input type="password" class="field-input" id="new-pwd" style="width:200px" placeholder="Digite a nova senha">
+</div>
+<div class="field-row">
+<span class="field-label">Confirmar Nova Senha</span>
+<input type="password" class="field-input" id="confirm-pwd" style="width:200px" placeholder="Confirme a nova senha">
+</div>
+<div class="btn-row">
+<button class="btn btn-primary" onclick="changeMasterPassword()">Alterar Senha</button>
+</div>
+</div>
+</div>`;
+main.appendChild(div);
+}
+
+function changeMasterPassword(){
+const currentPwd=document.getElementById('current-pwd').value;
+const newPwd=document.getElementById('new-pwd').value;
+const confirmPwd=document.getElementById('confirm-pwd').value;
+if(!currentPwd||!newPwd||!confirmPwd){toast('Preencha todos os campos!','warning');return;}
+if(currentPwd!==getMasterPassword()){toast('Senha atual incorreta!','error');return;}
+if(newPwd!==confirmPwd){toast('As novas senhas não conferem!','error');return;}
+if(newPwd.length<4){toast('A nova senha deve ter pelo menos 4 caracteres!','warning');return;}
+setMasterPassword(newPwd);
+document.getElementById('current-pwd').value='';
+document.getElementById('new-pwd').value='';
+document.getElementById('confirm-pwd').value='';
+toast('Senha mestre alterada com sucesso!','success');
+}
+
+function loadColaboradoresList(){
+const container=document.getElementById('colab-list');
+if(!COLABORADORES.length){container.innerHTML='<p style="text-align:center;color:#999">Nenhum colaborador cadastrado.</p>';return;}
+container.innerHTML=COLABORADORES.map(c=>`
+<div class="record-card" style="cursor:default">
+<div class="record-header">
+<h4 style="flex:1">${c.name}</h4>
+<span style="color:var(--text-light);margin-right:16px">Crachá: ${c.cracha}</span>
+<button class="btn btn-danger" style="padding:6px 14px;font-size:.78rem" onclick="deleteColab('${c.cracha}')">Excluir</button>
+</div>
+</div>
+`).join('');
+}
+
+function addNewColaborador(){
+const name=document.getElementById('new-colab-name').value.trim();
+const cracha=document.getElementById('new-colab-cracha').value.trim();
+if(!name||!cracha){toast('Preencha nome e crachá!','warning');return;}
+if(addColaborador(name,cracha)){
+toast('Colaborador adicionado com sucesso!','success');
+document.getElementById('new-colab-name').value='';
+document.getElementById('new-colab-cracha').value='';
+loadColaboradoresList();
+updateAllColabSelects();
+}else{
+toast('Crachá já cadastrado!','error');
+}
+}
+
+function deleteColab(cracha){
+deleteTarget={key:'colab',id:cracha};
+document.getElementById('deletePassword').value='';
+document.getElementById('deleteModal').classList.add('show');
+document.getElementById('deletePassword').focus();
+}
+
+function updateAllColabSelects(){
+document.querySelectorAll('select[id$="_colab"]').forEach(sel=>{
+const prefix=sel.id.replace('_colab','');
+const currentValue=sel.value;
+sel.innerHTML='<option value="">Selecione o colaborador...</option>'+COLABORADORES.map(c=>`<option value="${c.name}" data-cracha="${c.cracha}">${c.name}</option>`).join('');
+if(currentValue)sel.value=currentValue;
+});
+}
+
+function loadAllRecords(){
+const container=document.getElementById('all-records');
+const allData=[];
+BATHS.forEach(bath=>{
+const data=loadFromStorage(bath.storageKey);
+data.forEach(r=>allData.push({...r,_bathId:bath.id,_bathName:bath.name,_prefix:bath.prefix}));
+});
+if(!allData.length){container.innerHTML='<p style="text-align:center;color:#999;padding:40px">Nenhum registro encontrado.</p>';return;}
+allData.sort((a,b)=>{
+const keyA=(a._prefix+'_data')+(a._prefix+'_hora');
+const keyB=(b._prefix+'_data')+(b._prefix+'_hora');
+return keyB.localeCompare(keyA);
+});
+container.innerHTML=allData.map(r=>renderRecord(BATHS.find(b=>b.id===r._bathId),r)).join('');
+}
+
+function filterAllRecords(){
+const q=document.getElementById('search-all').value.toLowerCase();
+const bathFilter=document.getElementById('filter-bath').value;
+const container=document.getElementById('all-records');
+const allData=[];
+BATHS.forEach(bath=>{
+if(bathFilter&&bath.id!==bathFilter)return;
+const data=loadFromStorage(bath.storageKey);
+data.forEach(r=>allData.push({...r,_bathId:bath.id,_bathName:bath.name,_prefix:bath.prefix}));
+});
+const filtered=q?allData.filter(r=>{
+const colab=(r[r._prefix+'_colab']||'').toLowerCase();
+const date=(r[r._prefix+'_data']||'').toLowerCase();
+return colab.includes(q)||date.includes(q);
+}):allData;
+if(!filtered.length){container.innerHTML='<p style="text-align:center;color:#999;padding:40px">Nenhum registro encontrado.</p>';return;}
+filtered.sort((a,b)=>{
+const keyA=(a._prefix+'_data')+(a._prefix+'_hora');
+const keyB=(b._prefix+'_data')+(b._prefix+'_hora');
+return keyB.localeCompare(keyA);
+});
+container.innerHTML=filtered.map(r=>renderRecord(BATHS.find(b=>b.id===r._bathId),r)).join('');
+}
+
+function renderSection(bath,section){
+const id=bath.id;
+return`<div class="section-card"><div class="section-header">${section.title}</div><div class="section-body">
+${section.fields.map(f=>renderField(bath,f)).join('')}
+</div></div>`;
+}
+
+function renderField(bath,field){
+const p=field.parent?` style="display:none" data-parent="${field.parent}"`:'';
+const req=field.required?' required':'';
+if(field.type==='radio'){
+return`<div class="field-row"${p} data-dep-parent="${field.parent||''}"><span class="field-label">${field.label}</span><div class="radio-group"><input type="radio" name="${field.id}" id="${field.id}_s" value="Sim"><label for="${field.id}_s" class="radio-sim">Sim</label><input type="radio" name="${field.id}" id="${field.id}_n" value="Não"><label for="${field.id}_n" class="radio-nao">Não</label></div></div>`;
+}
+if(field.type==='radio-group'){
+return`<div class="field-row sub-field" style="display:none" data-parent="${field.parent}"><span class="field-label">${field.label}</span><div class="radio-group">${field.options.map((o,i)=>`<input type="radio" name="${field.id}" id="${field.id}_${i}" value="${o}"><label for="${field.id}_${i}" class="radio-sim">${o}</label>`).join('')}</div></div>`;
+}
+if(field.type==='textarea'){
+return`<div class="field-row"${p} data-dep-parent="${field.parent||''}"><span class="field-label">${field.label}</span><textarea class="field-input" id="${field.id}"${req}></textarea></div>`;
+}
+if(field.type==='text'){
+return`<div class="field-row sub-field" style="display:none" data-parent="${field.parent}"><span class="field-label">${field.label}</span><input type="text" class="field-input" id="${field.id}"${req}></div>`;
+}
+if(field.type==='number'){
+const extra=field.parent?' sub-field" style="display:none" data-parent="'+field.parent:'';
+return`<div class="field-row${extra?' '+extra:''}"><span class="field-label">${field.label}</span><input type="number" class="field-input" id="${field.id}" step="any"${req}></div>`;
+}
+return'';
+}
+
+function renderResponsavel(bath){
+const p=bath.prefix;
+return`<div class="section-card"><div class="section-header">Responsável</div><div class="section-body">
+<div class="field-row"><span class="field-label">Turno</span><div class="radio-group"><input type="radio" name="${p}_turno" id="${p}_turno_m" value="Manhã"><label for="${p}_turno_m" class="radio-sim">Manhã</label><input type="radio" name="${p}_turno" id="${p}_turno_t" value="Tarde"><label for="${p}_turno_t" class="radio-sim">Tarde</label><input type="radio" name="${p}_turno" id="${p}_turno_n" value="Noite"><label for="${p}_turno_n" class="radio-sim">Noite</label></div></div>
+<div class="field-row"><span class="field-label">Colaborador</span><select class="field-input" id="${p}_colab" required onchange="handleColabSelect('${p}',this)"><option value="">Selecione o colaborador...</option>${COLABORADORES.map(c=>`<option value="${c.name}" data-cracha="${c.cracha}">${c.name}</option>`).join('')}</select></div>
+<div class="field-row"><span class="field-label">Crachá</span><input type="text" class="field-input" id="${p}_cracha" readonly></div>
+<div class="field-row"><span class="field-label">Data</span><input type="date" class="field-input" id="${p}_data" required></div>
+<div class="field-row"><span class="field-label">Hora</span><input type="time" class="field-input" id="${p}_hora" required></div>
+</div></div>`;
+}
+
+function setupParentDeps(){
+document.querySelectorAll('[data-dep-parent]').forEach(row=>{
+const pid=row.dataset.depParent;
+if(!pid)return;
+const radios=document.querySelectorAll(`input[name="${pid}"]`);
+radios.forEach(r=>r.addEventListener('change',()=>{
+const isSim=r.value==='Sim'&&r.checked;
+row.style.display=isSim?'':'none';
+}));
+});
+document.querySelectorAll('[data-parent]').forEach(el=>{
+const pid=el.dataset.parent;
+if(!pid)return;
+const radios=document.querySelectorAll(`input[name="${pid}"]`);
+radios.forEach(r=>r.addEventListener('change',()=>{
+const isSim=r.value==='Sim'&&r.checked;
+el.style.display=isSim?'flex':'none';
+}));
+});
+}
+
+function updateProgress(bath){
+let total=0,filled=0;
+bath.requiredFields.forEach(f=>{
+total++;
+const el=document.getElementById(f);
+if(!el)return;
+if(el.type==='radio'){
+const checked=document.querySelector(`input[name="${f}"]:checked`);
+if(checked)filled++;
+}else if(el.value&&el.value.trim()!=='')filled++;
+});
+const pct=total?Math.round((filled/total)*100):0;
+const bar=document.getElementById('prog-'+bath.id);
+const txt=document.getElementById('prog-text-'+bath.id);
+if(bar)bar.style.width=pct+'%';
+if(txt)txt.textContent=pct+'%';
+}
+
+function validateRequired(bath){
+const missing=[];
+bath.requiredFields.forEach(f=>{
+const el=document.getElementById(f);
+let ok=false;
+let label=f;
+if(el){
+label=el.closest('.field-row')?.querySelector('.field-label')?.textContent||f;
+if(el.type==='radio'){
+const checked=document.querySelector(`input[name="${f}"]:checked`);
+ok=!!checked;
+}else{
+ok=el.value&&el.value.trim()!=='';
+}
+}else{
+const checked=document.querySelector(`input[name="${f}"]:checked`);
+ok=!!checked;
+const row=document.querySelector(`input[name="${f}"]`)?.closest('.field-row');
+if(row)label=row.querySelector('.field-label')?.textContent||f;
+}
+if(!ok)missing.push(label);
+});
+return missing;
+}
+
+function showWarning(bathId,list){
+const panel=document.getElementById('warn-'+bathId);
+const ul=document.getElementById('warn-list-'+bathId);
+if(!list.length){panel.classList.remove('show');return;}
+ul.innerHTML=list.map(l=>`<li>${l}</li>`).join('');
+panel.classList.add('show');
+}
+
+function saveRecord(bathId){
+const bath=BATHS.find(b=>b.id===bathId);
+const missing=validateRequired(bath);
+showWarning(bathId,missing);
+if(missing.length){toast('Preencha os campos obrigatórios pendentes.','warning');return;}
+const data=collectFormData(bath);
+const existing=loadFromStorage(bath.storageKey);
+const dup=existing.find(r=>r[bath.prefix+'_data']===data[bath.prefix+'_data']&&r[bath.prefix+'_hora']===data[bath.prefix+'_hora']);
+if(dup){toast('Já existe registro para esta data e hora!','error');return;}
+existing.push({id:Date.now(),...data});
+saveToStorage(bath.storageKey,existing);
+toast('Checklist salvo com sucesso!','success');
+resetForm(bathId);
+}
+
+function collectFormData(bath){
+const data={};
+const inputs=document.querySelectorAll(`#form-${bath.id} input, #form-${bath.id} textarea, #form-${bath.id} select`);
+inputs.forEach(el=>{
+if(el.type==='radio'){
+const checked=document.querySelector(`input[name="${el.name}"]:checked`);
+if(checked)data[el.name]=checked.value;
+}else if(el.type!=='radio'){
+data[el.id]=el.value;
+}
+});
+return data;
+}
+
+function resetForm(bathId){
+document.querySelectorAll(`#form-${bathId} input[type="text"], #form-${bathId} input[type="number"], #form-${bathId} textarea, #form-${bathId} input[type="date"], #form-${bathId} input[type="time"]`).forEach(el=>{
+if(el.id&&el.id.endsWith('_data')){el.value=today();}
+else if(el.id&&el.id.endsWith('_hora')){el.value=nowTime();}
+else if(!el.readOnly)el.value='';
+});
+document.querySelectorAll(`#form-${bathId} input[type="radio"]:checked`).forEach(el=>el.checked=false);
+showWarning(bathId,[]);
+const bath=BATHS.find(b=>b.id===bathId);
+updateProgress(bath);
+toast('Formulário limpo.','success');
+}
+
+function loadRecords(bathId){
+const bath=BATHS.find(b=>b.id===bathId);
+const data=loadFromStorage(bath.storageKey);
+const container=document.getElementById('records-'+bathId);
+if(!data.length){container.innerHTML='<p style="text-align:center;color:#999;padding:40px">Nenhum registro encontrado.</p>';return;}
+container.innerHTML=data.slice().reverse().map(r=>renderRecord(bath,r)).join('');
+}
+
+function renderRecord(bath,r){
+const p=bath.prefix;
+const turno=r[p+'_turno']||'Não informado';
+const fields=[];
+bath.sections.forEach(s=>{
+s.fields.forEach(f=>{
+if(f.type==='radio'){
+const val=r[f.id];
+if(val)fields.push([f.label,val]);
+}else if(f.type!=='radio-group'&&r[f.id]){
+const lbl=f.label;
+fields.push([lbl,r[f.id]]);
+}
+});
+});
+return`<div class="record-card" onclick="this.classList.toggle('expanded')">
+<div class="record-header"><h4>${bath.name}</h4><span class="record-expand-icon">▼</span></div>
+<div class="record-summary">
+<div class="summary-item"><span class="summary-label">Colaborador:</span><span class="summary-value">${r[p+'_colab']||'-'}</span></div>
+<div class="summary-item"><span class="summary-label">Data:</span><span class="summary-value">${r[p+'_data']||'-'}</span></div>
+<div class="summary-item"><span class="summary-label">Turno:</span><span class="summary-value">${turno}</span></div>
+</div>
+<div class="record-details">
+<div class="record-meta" style="margin-bottom:12px">
+<span>🕐 Hora: ${r[p+'_hora']||'-'}</span>
+<span>🪪 Crachá: ${r[p+'_cracha']||'-'}</span>
+</div>
+${fields.map(([l,v])=>`<div class="record-detail"><span class="label">${l}</span><span class="value${v==='Sim'?' sim':v==='Não'?' nao':''}">${v||'-'}</span></div>`).join('')}
+<div class="btn-row" style="margin-top:12px">
+<button class="btn btn-print" style="padding:6px 14px;font-size:.78rem" onclick="event.stopPropagation();printRecord('${bath.id}',${r.id})">Imprimir</button>
+<button class="btn btn-danger" style="padding:6px 14px;font-size:.78rem" onclick="event.stopPropagation();requestDelete('${bath.storageKey}',${r.id})">Excluir</button>
+</div>
+</div>
+</div>`;
+}
+
+function filterRecords(bathId){
+const q=document.getElementById('search-'+bathId).value.toLowerCase();
+const bath=BATHS.find(b=>b.id===bathId);
+let data=loadFromStorage(bath.storageKey);
+if(q){data=data.filter(r=>{
+const colab=(r[bath.prefix+'_colab']||'').toLowerCase();
+const date=(r[bath.prefix+'_data']||'').toLowerCase();
+return colab.includes(q)||date.includes(q);
+});}
+const container=document.getElementById('records-'+bathId);
+if(!data.length){container.innerHTML='<p style="text-align:center;color:#999;padding:40px">Nenhum registro encontrado.</p>';return;}
+container.innerHTML=data.slice().reverse().map(r=>renderRecord(bath,r)).join('');
+}
+
+function requestDelete(key,id){
+deleteTarget={key,id};
+document.getElementById('deletePassword').value='';
+document.getElementById('deleteModal').classList.add('show');
+document.getElementById('deletePassword').focus();
+}
+
+function closeDeleteModal(){
+document.getElementById('deleteModal').classList.remove('show');
+deleteTarget={key:null,id:null};
+}
+
+function confirmDelete(){
+const pwd=document.getElementById('deletePassword').value;
+if(pwd!==getMasterPassword()){toast('Senha incorreta!','error');return;}
+if(deleteTarget.key==='colab'){
+if(deleteColaborador(deleteTarget.id)){
+toast('Colaborador excluído com sucesso!','success');
+loadColaboradoresList();
+updateAllColabSelects();
+}
+}else{
+const data=loadFromStorage(deleteTarget.key);
+const filtered=data.filter(r=>r.id!==deleteTarget.id);
+saveToStorage(deleteTarget.key,filtered);
+toast('Registro excluído com sucesso!','success');
+const bath=BATHS.find(b=>b.storageKey===deleteTarget.key);
+if(bath)loadRecords(bath.id);
+}
+closeDeleteModal();
+}
+
+function loadFromStorage(key){try{return JSON.parse(localStorage.getItem(key)||'[]');}catch(e){return[];}}
+function saveToStorage(key,data){localStorage.setItem(key,JSON.stringify(data));}
+
+function today(){const d=new Date();return d.toISOString().split('T')[0];}
+function nowTime(){const d=new Date();return d.toTimeString().slice(0,5);}
+
+function handleColabSelect(prefix,select){
+const selected=select.options[select.selectedIndex];
+const cracha=selected.dataset.cracha||'';
+document.getElementById(prefix+'_cracha').value=cracha;
+}
+
+function toast(msg,type='success'){
+const container=document.getElementById('toastContainer');
+const el=document.createElement('div');
+el.className='toast '+type;
+el.textContent=msg;
+container.appendChild(el);
+setTimeout(()=>{el.style.animation='slideOut .3s ease forwards';setTimeout(()=>el.remove(),300);},3500);
+}
+
+function printForm(bathId){
+window.print();
+}
+
+function printRecord(bathId,recordId){
+const bath=BATHS.find(b=>b.id===bathId);
+const data=loadFromStorage(bath.storageKey);
+const record=data.find(r=>r.id===recordId);
+if(!record)return;
+const p=bath.prefix;
+const turno=record[p+'_turno']||'Não informado';
+const fields=[];
+bath.sections.forEach(s=>{
+s.fields.forEach(f=>{
+if(f.type==='radio'){
+const val=record[f.id];
+if(val)fields.push([f.label,val]);
+}else if(f.type!=='radio-group'&&record[f.id]){
+fields.push([f.label,record[f.id]]);
+}
+});
+});
+const printContent=`
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Impressão - ${bath.name}</title>
+<style>
+body{font-family:Arial,sans-serif;padding:40px;color:#333}
+h1{font-size:1.5rem;margin-bottom:20px;border-bottom:2px solid #333;padding-bottom:10px}
+.header-info{display:flex;gap:30px;margin-bottom:20px;font-size:1rem}
+.header-info div{display:flex;gap:8px}
+.header-info .label{font-weight:600}
+.section{margin-bottom:15px}
+.section-title{font-weight:700;font-size:.95rem;margin-bottom:8px;background:#f0f0f0;padding:6px 10px}
+.field{display:flex;justify-content:space-between;padding:4px 0;font-size:.9rem;border-bottom:1px dotted #ccc}
+.field:last-child{border-bottom:none}
+.field .label{color:#666}
+.field .value{font-weight:600}
+.field .value.sim{color:#27ae60}
+.field .value.nao{color:#e74c3c}
+@media print{body{padding:20px}}
+</style>
+</head>
+<body>
+<h1>${bath.name}</h1>
+<div class="header-info">
+<div><span class="label">Colaborador:</span><span>${record[p+'_colab']||'-'}</span></div>
+<div><span class="label">Data:</span><span>${record[p+'_data']||'-'}</span></div>
+<div><span class="label">Turno:</span><span>${turno}</span></div>
+<div><span class="label">Hora:</span><span>${record[p+'_hora']||'-'}</span></div>
+<div><span class="label">Crachá:</span><span>${record[p+'_cracha']||'-'}</span></div>
+</div>
+${bath.sections.map(s=>`
+<div class="section">
+<div class="section-title">${s.title}</div>
+${s.fields.filter(f=>f.type!=='radio-group').map(f=>{
+const val=record[f.id];
+if(!val)return '';
+return`<div class="field"><span class="label">${f.label}</span><span class="value${val==='Sim'?' sim':val==='Não'?' nao':''}">${val}</span></div>`;
+}).join('')}
+</div>
+`).join('')}
+</body>
+</html>`;
+const printWindow=window.open('','_blank','width=800,height=600');
+printWindow.document.write(printContent);
+printWindow.document.close();
+printWindow.focus();
+setTimeout(()=>{printWindow.print();printWindow.close();},500);
+}
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeDeleteModal();
+if(document.getElementById('deleteModal').classList.contains('show')&&e.key==='Enter')confirmDelete();
+});
+
+document.querySelectorAll('.bath-panel').forEach(panel=>{
+panel.addEventListener('change',e=>{
+const bath=BATHS.find(b=>b.id===panel.dataset.bath);
+if(bath)updateProgress(bath);
+});
+panel.addEventListener('input',e=>{
+const bath=BATHS.find(b=>b.id===panel.dataset.bath);
+if(bath)updateProgress(bath);
+});
+});
+
+init();
+setupParentDeps();
+BATHS.forEach(b=>{
+document.querySelectorAll(`#form-${b.id} input[type="date"]`).forEach(el=>{if(!el.value)el.value=today();});
+document.querySelectorAll(`#form-${b.id} input[type="time"]`).forEach(el=>{if(!el.value)el.value=nowTime();});
+updateProgress(b);
+});
+</script>
+</body>
+</html>
